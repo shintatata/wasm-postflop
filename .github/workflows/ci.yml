@@ -18,10 +18,14 @@ jobs:
 
       - name: Prepare Rust
         run: |
-          rustup install nightly
-          rustup +nightly component add rust-src
-          rustup +nightly target add wasm32-unknown-unknown
-          cargo install wasm-pack --locked
+          rustup toolchain install nightly-2023-11-01
+          rustup component add rust-src --toolchain nightly-2023-11-01
+          rustup target add wasm32-unknown-unknown --toolchain nightly-2023-11-01
+          cargo +stable install wasm-pack --locked --version 0.12.1
+
+      - name: Configure toolchain
+        run: |
+          sed -i 's/rustup run nightly /rustup run nightly-2023-11-01 /g' package.json
 
       - name: Install dependencies
         run: npm ci
